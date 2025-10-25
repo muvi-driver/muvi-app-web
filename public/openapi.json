@@ -1,0 +1,114 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Muvi - Alquiler con Chofer API",
+    "version": "1.0.0",
+    "description": "API para las apps de Pasajero y Conductor, destinada a ser consumida por el futuro Panel de Administración. Simula la lógica de negocio de planes semanales, propuestas, viajes y perfiles."
+  },
+  "paths": {
+    "/auth": {
+      "post": {
+        "summary": "Autenticar Usuario",
+        "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthRequest" } } } },
+        "responses": { "200": { "description": "Objeto User", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } } } }
+      }
+    },
+    "/users/{userId}": {
+      "get": {
+        "summary": "Obtener perfil de usuario",
+        "parameters": [ { "name": "userId", "in": "path", "required": true, "schema": { "type": "string" } } ],
+        "responses": { "200": { "description": "Objeto User", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } } } }
+      }
+    },
+    "/drivers/{driverId}": {
+      "get": {
+        "summary": "Obtener perfil de conductor",
+        "parameters": [ { "name": "driverId", "in": "path", "required": true, "schema": { "type": "string" } } ],
+        "responses": { "200": { "description": "Objeto Driver", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Driver" } } } } }
+      }
+    },
+    "/plans/proposals": {
+      "get": {
+        "summary": "Obtener propuestas de planes semanales (para conductores)",
+        "responses": { "200": { "description": "Array de objetos WeeklyPlan en estado 'PROPOSAL'", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/WeeklyPlan" } } } } } }
+      }
+    },
+    "/plans/{planId}/accept": {
+      "post": {
+        "summary": "Aceptar una propuesta de plan (para conductores)",
+        "parameters": [ { "name": "planId", "in": "path", "required": true, "schema": { "type": "string" } } ],
+        "requestBody": { "content": { "application/json": { "schema": { "type": "object", "properties": { "driverId": { "type": "string" } } } } } },
+        "responses": { "200": { "description": "El objeto WeeklyPlan actualizado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/WeeklyPlan" } } } } }
+      }
+    },
+    "/plans/{planId}/rate": {
+      "post": {
+        "summary": "Calificar un plan semanal completado",
+        "parameters": [ { "name": "planId", "in": "path", "required": true, "schema": { "type": "string" } } ],
+        "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RatingRequest" } } } },
+        "responses": { "200": { "description": "El objeto WeeklyPlan actualizado con la calificación", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/WeeklyPlan" } } } } }
+      }
+    },
+    "/trips": {
+      "get": {
+        "summary": "Listar viajes para un usuario (pasajero o conductor)",
+        "parameters": [
+          { "name": "userId", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "role", "in": "query", "required": true, "schema": { "type": "string", "enum": ["PASSENGER", "DRIVER"] } }
+        ],
+        "responses": { "200": { "description": "Array de objetos Trip", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Trip" } } } } } }
+      }
+    },
+    "/trips/{tripId}/status": {
+      "put": {
+        "summary": "Actualizar estado de un viaje",
+        "parameters": [ { "name": "tripId", "in": "path", "required": true, "schema": { "type": "string" } } ],
+        "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TripStatusUpdate" } } } },
+        "responses": { "200": { "description": "El objeto Trip actualizado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Trip" } } } } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" }, "email": { "type": "string" }, "name": { "type": "string" },
+          "role": { "type": "string", "enum": ["PASSENGER", "DRIVER"] }
+        }
+      },
+      "Driver": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" }, "name": { "type": "string" }, "vehicle": { "type": "string" },
+          "licensePlate": { "type": "string" }, "rating": { "type": "number" }, "isAvailable": { "type": "boolean" }
+        }
+      },
+      "Location": { "type": "object", "properties": { "address": { "type": "string" }, "lat": { "type": "number" }, "lng": { "type": "number" } } },
+      "PlanTripDefinition": { "type": "object", "properties": { "dayOfWeek": { "type": "integer" }, "time": { "type": "string" }, "origin": { "$ref": "#/components/schemas/Location" }, "destination": { "$ref": "#/components/schemas/Location" } } },
+      "WeeklyPlan": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" }, "passengerId": { "type": "string" }, "driverId": { "type": "string" },
+          "name": { "type": "string" },
+          "status": { "type": "string", "enum": ["PROPOSAL", "CONFIRMED", "COMPLETED"] },
+          "schedule": { "type": "array", "items": { "$ref": "#/components/schemas/PlanTripDefinition" } },
+          "passengerRating": { "type": "integer" }, "driverRating": { "type": "integer" }
+        }
+      },
+      "Trip": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" }, "passengerId": { "type": "string" }, "driverId": { "type": "string" },
+          "origin": { "$ref": "#/components/schemas/Location" }, "destination": { "$ref": "#/components/schemas/Location" },
+          "scheduledTime": { "type": "string", "format": "date-time" },
+          "status": { "type": "string", "enum": ["PENDING_CONFIRMATION", "SCHEDULED", "DRIVER_ASSIGNED", "DRIVER_EN_ROUTE", "DRIVER_AT_PICKUP", "IN_PROGRESS", "COMPLETED", "CANCELLED"] },
+          "distanceKm": { "type": "number" }
+        }
+      },
+      "AuthRequest": { "type": "object", "properties": { "email": { "type": "string" }, "password": { "type": "string" } } },
+      "TripStatusUpdate": { "type": "object", "properties": { "status": { "type": "string", "enum": ["DRIVER_EN_ROUTE", "DRIVER_AT_PICKUP", "IN_PROGRESS", "COMPLETED"] } } },
+      "RatingRequest": { "type": "object", "properties": { "role": { "type": "string", "enum": ["PASSENGER", "DRIVER"] }, "rating": { "type": "integer", "minimum": 1, "maximum": 5 } } }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tailwind v4 theme tokens */
+@theme {
+  --color-brand-dark: #0A0A0A;
+  --color-brand-accent: #10E8E0;
+  --color-brand-light: #FFFFFF;
+  --color-brand-secondary: #C7C9D1;
+  --color-brand-surface: #111111;
+  --color-brand-surface-light: #181818;
+
+  --font-sans: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* App base styles */
+html, body, #root {
+  height: 100%;
+}
+body {
+  background-color: #0A0A0A;
+  color: #FFFFFF;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Design utilities to match original app */
+@layer utilities {
+  /* Colored shadow utility to pair with Tailwind shadow sizes (e.g., shadow-2xl) */
+  .shadow-accent-10 {
+    --tw-shadow-color: rgb(16 232 224 / 0.1);
+    --tw-shadow: var(--tw-shadow-colored);
+  }
+
+  /* Hide scrollbars while retaining scroll behavior */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}
