@@ -12,6 +12,7 @@ export interface IUser extends Document {
   isApproved?: boolean; // admin approval status for drivers
   isAvailable?: boolean; // availability flag for drivers
   zone?: string; // driver service zone label
+  fcmTokens?: string[];
 }
 
 const UserSchema = new Schema<IUser>({
@@ -24,6 +25,7 @@ const UserSchema = new Schema<IUser>({
   isApproved: { type: Boolean, default: true },
   isAvailable: { type: Boolean, default: false },
   zone: { type: String },
+  fcmTokens: { type: [String], default: [] },
 }, { timestamps: true });
 
 export const User: Model<IUser> = mongoose.models.User || mongoose.model<IUser>('User', UserSchema);

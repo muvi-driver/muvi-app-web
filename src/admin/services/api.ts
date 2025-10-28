@@ -1,4 +1,4 @@
-import { API_BASE } from '../../shared/constants';
+import { API_BASE } from '@/shared/constants';
 
 async function request<T>(path: string, opts: RequestInit = {}) {
   const res = await fetch(`${API_BASE}${path}`, {

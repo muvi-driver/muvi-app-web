@@ -9,14 +9,16 @@ import Payments from './pages/Payments';
 import Payouts from './pages/Payouts';
 import Reports from './pages/Reports';
 import Settings from './pages/Settings';
-import { useUserStore } from '../../store/userStore';
+import { useUserStore } from '@/store/index';
 import AdminLogin from './AdminLogin';
-import { api } from '../../services/api';
-import { UserRole } from '../../types';
+import { api } from '@/services/index';
+import { UserRole } from '@/types';
+import { useTranslation } from '@/lib/index';
 
 export default function AdminApp() {
   const { user, logout } = useUserStore();
   const isAdmin = user?.role === UserRole.ADMIN;
+  const { t } = useTranslation();
 
   if (!isAdmin) {
     return (
@@ -29,7 +31,7 @@ export default function AdminApp() {
     <div className="min-h-screen bg-brand-dark text-brand-light font-sans">
       <header className="px-6 py-4 bg-brand-surface shadow">
         <div className="max-w-6xl mx-auto flex items-center gap-6">
-          <Link to="/admin" className="text-xl font-semibold">MUVI Admin</Link>
+          <Link to="/admin" className="text-xl font-semibold">{t('admin.title') || 'MUVI Admin'}</Link>
           <nav className="flex gap-4 text-sm">
             <NavLink
               to="/admin"
@@ -38,7 +40,7 @@ export default function AdminApp() {
                 `${isActive ? 'text-brand-accent' : 'text-brand-secondary'} transition-colors duration-200 hover:text-brand-light focus:outline-none focus:ring-2 focus:ring-brand-accent/40 rounded`
               }
             >
-              Dashboard
+              {t('admin.nav.dashboard')}
             </NavLink>
             <NavLink
               to="/admin/users"
@@ -46,7 +48,7 @@ export default function AdminApp() {
                 `${isActive ? 'text-brand-accent' : 'text-brand-secondary'} transition-colors duration-200 hover:text-brand-light focus:outline-none focus:ring-2 focus:ring-brand-accent/40 rounded`
               }
             >
-              Users
+              {t('admin.nav.users')}
             </NavLink>
             <NavLink
               to="/admin/drivers"
@@ -54,7 +56,7 @@ export default function AdminApp() {
                 `${isActive ? 'text-brand-accent' : 'text-brand-secondary'} transition-colors duration-200 hover:text-brand-light focus:outline-none focus:ring-2 focus:ring-brand-accent/40 rounded`
               }
             >
-              Drivers
+              {t('admin.nav.drivers')}
             </NavLink>
             <NavLink
               to="/admin/plans"
@@ -62,7 +64,7 @@ export default function AdminApp() {
                 `${isActive ? 'text-brand-accent' : 'text-brand-secondary'} transition-colors duration-200 hover:text-brand-light focus:outline-none focus:ring-2 focus:ring-brand-accent/40 rounded`
               }
             >
-              Plans
+              {t('admin.nav.plans')}
             </NavLink>
             <NavLink
               to="/admin/trips"
@@ -70,7 +72,7 @@ export default function AdminApp() {
                 `${isActive ? 'text-brand-accent' : 'text-brand-secondary'} transition-colors duration-200 hover:text-brand-light focus:outline-none focus:ring-2 focus:ring-brand-accent/40 rounded`
               }
             >
-              Trips
+              {t('admin.nav.trips')}
             </NavLink>
             <NavLink
               to="/admin/payments"
@@ -78,7 +80,7 @@ export default function AdminApp() {
                 `${isActive ? 'text-brand-accent' : 'text-brand-secondary'} transition-colors duration-200 hover:text-brand-light focus:outline-none focus:ring-2 focus:ring-brand-accent/40 rounded`
               }
             >
-              Payments
+              {t('admin.nav.payments')}
             </NavLink>
             <NavLink
               to="/admin/payouts"
@@ -86,7 +88,7 @@ export default function AdminApp() {
                 `${isActive ? 'text-brand-accent' : 'text-brand-secondary'} transition-colors duration-200 hover:text-brand-light focus:outline-none focus:ring-2 focus:ring-brand-accent/40 rounded`
               }
             >
-              Payouts
+              {t('admin.nav.payouts')}
             </NavLink>
             <NavLink
               to="/admin/reports"
@@ -94,7 +96,7 @@ export default function AdminApp() {
                 `${isActive ? 'text-brand-accent' : 'text-brand-secondary'} transition-colors duration-200 hover:text-brand-light focus:outline-none focus:ring-2 focus:ring-brand-accent/40 rounded`
               }
             >
-              Reports
+              {t('admin.nav.reports')}
             </NavLink>
             <NavLink
               to="/admin/settings"
@@ -102,21 +104,21 @@ export default function AdminApp() {
                 `${isActive ? 'text-brand-accent' : 'text-brand-secondary'} transition-colors duration-200 hover:text-brand-light focus:outline-none focus:ring-2 focus:ring-brand-accent/40 rounded`
               }
             >
-              Settings
+              {t('admin.nav.settings')}
             </NavLink>
           </nav>
           <div className="ml-auto flex items-center gap-3">
             <button
-              onClick={async () => { try { await api.adminPurge(); alert('Base purgada'); } catch (e) { alert('Error al purgar'); } }}
+              onClick={async () => { try { await api.adminPurge(); alert(t('admin.actions.purged') || 'Base purgada'); } catch (e) { alert(t('admin.actions.purgeError') || 'Error al purgar'); } }}
               className="text-xs px-3 py-1.5 rounded bg-brand-surface-light text-brand-secondary hover:text-brand-light transition-colors"
             >
-              Purgar datos
+              {t('admin.actions.purge')}
             </button>
             <button
               onClick={logout}
               className="text-xs px-3 py-1.5 rounded bg-brand-surface-light text-brand-secondary hover:text-brand-light transition-colors"
             >
-              Salir
+              {t('admin.actions.logout')}
             </button>
           </div>
         </div>

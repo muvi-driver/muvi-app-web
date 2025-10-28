@@ -40,4 +40,22 @@ body {
     -ms-overflow-style: none; /* IE and Edge */
     scrollbar-width: none; /* Firefox */
   }
+
+  /* Animations */
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-in-left {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .animate-fade-in { animation: fade-in 300ms ease-out both; }
+  .animate-slide-in-left { animation: slide-in-left 300ms ease-out both; }
+
+  /* Simple hamburger icon for mobile */
+  .i-bar { position: relative; width: 20px; height: 2px; background: currentColor; display: inline-block; }
+  .i-bar::before, .i-bar::after { content: ""; position: absolute; left: 0; width: 20px; height: 2px; background: currentColor; }
+  .i-bar::before { top: -6px; }
+  .i-bar::after { top: 6px; }
 }

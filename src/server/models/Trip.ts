@@ -13,6 +13,9 @@ export interface ITrip extends Document {
   status: TripStatus;
   distanceKm?: number;
   planId?: string;
+  driverNotified60?: boolean;
+  passengerNotified30?: boolean;
+  cancelReason?: string;
 }
 
 const TripSchema = new Schema<ITrip>({
@@ -26,6 +29,9 @@ const TripSchema = new Schema<ITrip>({
   status: { type: String, default: 'SCHEDULED' },
   distanceKm: { type: Number },
   planId: { type: String, index: true },
+  driverNotified60: { type: Boolean, default: false },
+  passengerNotified30: { type: Boolean, default: false },
+  cancelReason: { type: String },
 }, { timestamps: true });
 
 export const Trip: Model<ITrip> = mongoose.models.Trip || mongoose.model<ITrip>('Trip', TripSchema);

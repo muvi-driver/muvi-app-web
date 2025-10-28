@@ -1,0 +1,560 @@
+{
+  "roles": {
+    "passenger": "Pasajero",
+    "driver": "Conductor"
+  },
+  "admin.users": {
+    "title": "Usuarios",
+    "searchPlaceholder": "Buscar por nombre o email",
+    "allRoles": "Todos los roles",
+    "role": {
+      "admin": "Admin"
+    },
+    "columns": {
+      "name": "Nombre",
+      "email": "Email",
+      "role": "Rol",
+      "approved": "Aprobado",
+      "actions": "Acciones"
+    },
+    "approval": {
+      "yes": "Sí",
+      "pending": "Pendiente"
+    },
+    "actions": {
+      "approve": "Aprobar",
+      "revoke": "Revocar"
+    },
+    "loading": "Cargando...",
+    "error": "Error al cargar usuarios",
+    "empty": "Sin resultados"
+  },
+  "admin.dashboard": {
+    "title": "Tablero",
+    "loading": "Cargando métricas...",
+    "error": "Error al cargar métricas",
+    "users": "Usuarios",
+    "plans": "Planes confirmados",
+    "proposals": "Propuestas",
+    "completed": "Completados",
+    "trips7d": "Viajes (7 días)",
+    "scheduledShort": "Prog.",
+    "inProgress": "En curso"
+  },
+  "admin": {
+    "title": "MUVI Admin",
+    "nav": {
+      "dashboard": "Tablero",
+      "users": "Usuarios",
+      "drivers": "Conductores",
+      "plans": "Planes",
+      "trips": "Viajes",
+      "payments": "Pagos",
+      "payouts": "Liquidaciones",
+      "reports": "Reportes",
+      "settings": "Configuración"
+    },
+    "actions": {
+      "purge": "Purgar datos",
+      "purged": "Base purgada",
+      "purgeError": "Error al purgar",
+      "logout": "Salir"
+    },
+    "login": {
+      "subtitle": "Inicia sesión como administrador",
+      "email": "Email",
+      "password": "Contraseña",
+      "submit": "Iniciar sesión",
+      "loggingIn": "Ingresando…",
+      "invalidCreds": "Credenciales inválidas",
+      "adminOnly": "Solo usuarios ADMIN",
+      "authError": "Error de autenticación"
+    },
+    "drivers": {
+      "title": "Conductores"
+    },
+    "payments": {
+      "title": "Pagos",
+      "filters": {
+        "statusAll": "Estado (todos)",
+        "typeAll": "Tipo (todos)",
+        "passengerPlaceholder": "ID pasajero",
+        "planPlaceholder": "ID plan"
+      },
+      "status": {
+        "pending": "Pendiente",
+        "approved": "Aprobado",
+        "rejected": "Rechazado"
+      },
+      "type": {
+        "reservation": "Anticipo",
+        "balance": "Saldo"
+      },
+      "columns": {
+        "plan": "Plan",
+        "passenger": "Pasajero",
+        "type": "Tipo",
+        "amount": "Monto",
+        "status": "Estado",
+        "created": "Creado"
+      },
+      "detail": {
+        "title": "Detalle de pago",
+        "close": "Cerrar",
+        "loading": "Cargando...",
+        "error": "Error al cargar detalle",
+        "refresh": "Refrescar estado",
+        "fields": {
+          "id": "ID",
+          "plan": "Plan",
+          "passenger": "Pasajero",
+          "type": "Tipo",
+          "amount": "Monto",
+          "status": "Estado",
+          "mpPaymentId": "MP Payment ID",
+          "mpPreferenceId": "MP Pref ID",
+          "statusDetail": "Status detail",
+          "payerEmail": "Payer email",
+          "description": "Descripción"
+        }
+      },
+      "loading": "Cargando...",
+      "error": "Error al cargar pagos",
+      "empty": "Sin resultados"
+    }
+  },
+  "admin.plans": {
+    "title": "Planes",
+    "filters": {
+      "all": "Todos",
+      "passenger": "ID pasajero (opcional)",
+      "driver": "ID conductor (opcional)"
+    },
+    "status": {
+      "proposal": "Propuesta",
+      "confirmed": "Confirmado",
+      "completed": "Completado"
+    },
+    "assign": {
+      "title": "Seleccionar conductor",
+      "close": "Cerrar",
+      "searchPlaceholder": "Buscar conductor por nombre o email",
+      "assignButton": "Asignar",
+      "loading": "Cargando...",
+      "error": "Error al cargar conductores"
+    },
+    "surcharges": {
+      "title": "Recargos del plan",
+      "close": "Cerrar",
+      "loading": "Cargando...",
+      "delay": "Demora (min)",
+      "stops": "Paradas",
+      "tolls": "Peajes ($)",
+      "save": "Guardar",
+      "total": "Total de recargos (según política actual)"
+    },
+    "columns": {
+      "name": "Nombre",
+      "passenger": "Pasajero",
+      "driver": "Conductor",
+      "status": "Estado",
+      "actions": "Acciones"
+    },
+    "actions": {
+      "assign": "Asignar",
+      "surcharges": "Recargos"
+    },
+    "loading": "Cargando...",
+    "error": "Error al cargar planes",
+    "empty": "Sin resultados"
+  },
+  "admin.trips": {
+    "title": "Viajes",
+    "filters": {
+      "all": "Todos",
+      "passenger": "ID pasajero",
+      "driver": "ID conductor"
+    },
+    "columns": {
+      "passenger": "Pasajero",
+      "driver": "Conductor",
+      "origin": "Inicio",
+      "destination": "Fin",
+      "scheduled": "Programado",
+      "status": "Estado"
+    },
+    "actions": {
+      "create": "Crear viaje"
+    },
+    "loading": "Cargando...",
+    "error": "Error al cargar viajes",
+    "empty": "Sin resultados",
+    "create": {
+      "title": "Crear viaje manual",
+      "passenger": "Passenger ID",
+      "driver": "Driver ID (opcional)",
+      "originAddress": "Origen dirección",
+      "originLat": "Origen lat",
+      "originLng": "Origen lng",
+      "destAddress": "Destino dirección",
+      "destLat": "Destino lat",
+      "destLng": "Destino lng",
+      "scheduled": "Programado",
+      "submit": "Crear",
+      "cancel": "Cancelar"
+    }
+  },
+  "admin.payouts": {
+    "title": "Liquidaciones",
+    "filters": {
+      "weekPlaceholder": "Semana (YYYY-Www)",
+      "driverPlaceholder": "ID conductor",
+      "statusAll": "Estado (todos)",
+      "pending": "Pendiente",
+      "paid": "Pagado"
+    },
+    "actions": {
+      "generateWeek": "Generar semana",
+      "markPaid": "Marcar pagado"
+    },
+    "columns": {
+      "week": "Semana",
+      "driver": "Conductor",
+      "trips": "Viajes",
+      "amount": "Monto",
+      "status": "Estado",
+      "actions": "Acciones"
+    },
+    "loading": "Cargando...",
+    "error": "Error al cargar liquidaciones",
+    "empty": "Sin resultados"
+  },
+  "admin.reports": {
+    "title": "Reportes",
+    "cards": {
+      "tripsPerDay": "Viajes por día (últimos 14)",
+      "plansByStatus": "Planes por estado",
+      "paymentsByStatus": "Importes por estado de pago",
+      "trips": "Viajes",
+      "amount": "Monto"
+    }
+  },
+  "admin.settings": {
+    "title": "Configuración",
+    "loading": "Cargando configuración...",
+    "error": "Error al cargar configuración",
+    "fields": {
+      "timezone": "Zona horaria",
+      "publicUrl": "Public URL",
+      "mpPublicKey": "Mercado Pago Public Key",
+      "mpWebhook": "Webhook MP",
+      "ors": "OpenRouteService",
+      "fcm": "FCM"
+    },
+    "values": {
+      "enabled": "Habilitado",
+      "disabled": "Deshabilitado",
+      "configured": "Configurado",
+      "notConfigured": "No configurado"
+    },
+    "tests": {
+      "health": "Salud",
+      "viewHealth": "Ver Health",
+      "loading": "Cargando...",
+      "fcmTests": "Pruebas FCM",
+      "title": "Título",
+      "body": "Cuerpo",
+      "topicPlaceholder": "Topic (p.ej. user-<id>)",
+      "sendToTopic": "Enviar a Topic",
+      "sending": "Enviando...",
+      "tokenPlaceholder": "Token (FCM)",
+      "sendToToken": "Enviar a Token",
+      "sentToTopic": "Enviado a topic.",
+      "errorTopic": "Error enviando a topic.",
+      "sentToToken": "Enviado a token.",
+      "errorToken": "Error enviando a token.",
+      "healthFields": {
+        "mpEnabled": "mpHabilitado",
+        "publicUrl": "publicUrl",
+        "webhookUrl": "webhookUrl",
+        "fcmConfigured": "fcmConfigurado"
+      }
+    }
+  },
+  "common": {
+    "total": "Total",
+    "prev": "Anterior",
+    "next": "Siguiente"
+  },
+  "auth": {
+    "loginSubtitle": "Ingresa para continuar",
+    "rolePassenger": "Soy Pasajero",
+    "roleDriver": "Soy Conductor",
+    "emailLabel": "Email de prueba",
+    "passwordLabel": "Contraseña",
+    "loginButton": "Ingresar",
+    "loggingIn": "Ingresando...",
+    "noAccount": "¿No tienes cuenta?",
+    "registerLink": "Regístrate",
+    "errorRoleMismatch": "No se encontró un usuario {{role}} con ese email o el rol es incorrecto.",
+    "errorGeneric": "Ocurrió un error al iniciar sesión."
+  },
+  "register": {
+    "header": "Registro",
+    "cancel": "Cancelar",
+    "title": "Crea tu cuenta",
+    "nameLabel": "Nombre Completo",
+    "emailLabel": "Email",
+    "passwordLabel": "Contraseña",
+    "nextButton": "Siguiente",
+    "submitButton": "Finalizar Registro",
+    "vehicleTitle": "Información del Vehículo",
+    "vehicleLabel": "Modelo del Vehículo",
+    "vehiclePlaceholder": "Ej: Toyota Corolla",
+    "licensePlateLabel": "Patente",
+    "licensePlatePlaceholder": "Ej: AB 123 CD",
+    "registering": "Registrando...",
+    "successTitle": "¡Registro Exitoso!",
+    "successSubtitle": "Ahora puedes iniciar sesión con tu nueva cuenta.",
+    "backToLogin": "Ir a Ingresar"
+  },
+  "nav": {
+    "home": "Inicio",
+    "history": "Historial",
+    "profile": "Perfil",
+    "proposals": "Propuestas",
+    "mySchedule": "Mi Agenda",
+    "earnings": "Ingresos",
+    "plans": "Planes"
+  },
+  "home": {
+    "greeting": "Hola, {{name}}",
+    "welcome": "Listo para tu próximo viaje?",
+    "promo": {
+      "limited": "Promo limitada",
+      "title": "15% OFF por 3 meses",
+      "subtitle": "En reservas superiores a $250.000",
+      "endsIn": "Finaliza en"
+    },
+    "currentTrip": "Viaje en curso",
+    "upcomingTrips": "Próximos viajes",
+    "noTrips": "No tienes viajes programados.",
+    "readyForTrip": "¿Listo para tu próximo viaje?",
+    "scheduleButton": "Agendar viaje",
+    "viewPlans": "Ver mis planes"
+  },
+  "booking": {
+    "titleStep1": "Programar Viaje Individual",
+    "titleStep2": "Confirmar Reserva",
+    "titleStep3": "Confirmación",
+    "dateTimeLabel": "Fecha y Hora",
+    "calculateButton": "Calcular Tarifa",
+    "calculating": "Calculando...",
+    "paymentTitle": "Pago con Tarjeta",
+    "paymentSubtitle": "Se cobrará el 50% (${{amount}}) para confirmar. El saldo restante se cobrará al finalizar el viaje.",
+    "confirmButton": "Pagar y Confirmar (${{amount}})",
+    "confirming": "Confirmando...",
+    "successTitle": "¡Reserva Confirmada!",
+    "successSubtitle": "Te notificaremos cuando asignemos un conductor. Puedes ver los detalles en la pantalla principal.",
+    "successButton": "Entendido"
+  },
+  "history": {
+    "title": "Historial Semanal",
+    "subtitle": "Tus planes completados.",
+    "noHistory": "No tienes planes en tu historial.",
+    "completedOn": "Completado el {{date}}"
+  },
+  "profile": {
+    "title": "Tu Perfil",
+    "subtitle": "Gestiona tu información.",
+    "settings": "Configuración",
+    "weeklyPlans": "Mis Planes Semanales",
+    "paymentMethods": "Métodos de Pago",
+    "support": "Contacto y Soporte",
+    "logoutButton": "Cerrar Sesión"
+  },
+  "plans": {
+    "title": "Mis Planes Semanales",
+    "subtitle": "Gestiona tus viajes recurrentes.",
+    "createButton": "Crear Nuevo Plan",
+    "noPlans": "Aún no has creado ningún plan.",
+    "noPlansSubtitle": "Crea un plan para automatizar tus viajes semanales.",
+    "active": "Activo",
+    "paused": "Pausado",
+    "tripCount": "{{count}} viajes / semana",
+    "status": {
+      "proposal": "Buscando Conductor",
+      "confirmed": "Confirmado con {{driverName}}",
+      "completed": "Completado"
+    }
+  },
+  "createPlan": {
+    "title": "Crear Plan Semanal",
+    "back": "Volver",
+    "nameLabel": "Nombre del Plan",
+    "namePlaceholder": "Ej: Viajes al trabajo",
+    "scheduleTitle": "Programa tus Viajes Semanales",
+    "submitButton": "Enviar Propuesta",
+    "addTripPrompt": "Toca un día para añadir un viaje",
+    "selectWeekDays": "Selecciona días de la próxima semana",
+    "daysHint": "Marca los días y agrega uno o más viajes en cada día.",
+    "continueButton": "Continuar",
+    "replicateTitle": "Aplicar a otros días",
+    "replicateSubtitle": "Selecciona días y ajusta el horario si deseas.",
+    "replicateTimeLabel": "Horario",
+    "replicateCancel": "Cancelar",
+    "replicateApply": "Aplicar"
+  },
+  "tripEditor": {
+    "title": "Editar Viaje para el {{day}}",
+    "timeLabel": "Hora",
+    "saveButton": "Guardar Viaje",
+    "cancelButton": "Cancelar"
+  },
+  "support": {
+    "title": "Soporte",
+    "subtitle": "Envíanos tu consulta.",
+    "messageLabel": "Mensaje",
+    "messagePlaceholder": "Escribe tu consulta aquí...",
+    "submitButton": "Enviar Mensaje",
+    "back": "Volver"
+  },
+  "tracking": {
+    "mapAlt": "Ubicación en el mapa",
+    "status": {
+      "scheduled_title": "Viaje Programado",
+      "scheduled_subtitle": "Estamos preparando todo.",
+      "assigned_title": "Conductor asignado",
+      "assigned_subtitle": "Esperando inicio de ruta.",
+      "en_route_title": "Tu conductor está en camino",
+      "en_route_subtitle": "Llegada estimada en 15 min.",
+      "at_pickup_title": "Tu conductor ha llegado",
+      "at_pickup_subtitle": "Encuéntralo en el punto de retiro.",
+      "in_progress_title": "Viaje en curso",
+      "in_progress_subtitle": "Disfruta tu viaje con Muvi."
+    }
+  },
+  "trip": {
+    "estimated": "Estimado",
+    "track": "Rastrear",
+    "start": "Iniciar",
+    "origin": "Origen",
+    "destination": "Destino"
+  },
+  "tripStatus": {
+    "scheduled": "Programado",
+    "assigned": "Asignado",
+    "en_route": "En Camino",
+    "in_progress": "En Curso",
+    "at_pickup": "En el punto",
+    "completed": "Completado",
+    "cancelled": "Cancelado"
+  },
+  "priceDetail": {
+    "title": "Detalle de Tarifa",
+    "distance": "Distancia ({{km}} km) x Tarifa (${{rate}}/km)",
+    "commission": "Comisión de plataforma (+9%)",
+    "total": "Total a Pagar",
+    "downPayment": "Anticipo a pagar ahora (50%)",
+    "balance": "Saldo a pagar al finalizar"
+  },
+  "driverHome": {
+    "mySchedule": "Mi agenda",
+    "subtitle": "Gestiona tus próximos viajes",
+    "referral": {
+      "title": "Programa de Referidos",
+      "headline": "Invitá conductores y ganá $50.000",
+      "body": "Usá tu código verificado. Cobrás cuando el invitado complete $500.000",
+      "yourCode": "Tu código:",
+      "copy": "Copiar código",
+      "share": "Compartir",
+      "shareText": "Sumate a Muvi como conductor con mi código: {{code}}. Al completar $500.000, yo gano $50.000. ¡Vamos!"
+    },
+    "upcoming": "Próximos",
+    "history": "Historial",
+    "noHistory": "Sin viajes completados"
+  },
+  "driverProposals": {
+    "title": "Propuestas de Planes",
+    "subtitle": "Semanas disponibles para aceptar.",
+    "noProposals": "No hay nuevas propuestas disponibles.",
+    "totalDistance": "Distancia total aprox.",
+    "estimatedEarnings": "Ganancia estimada",
+    "acceptButton": "Aceptar Semana",
+    "accepting": "Aceptando..."
+  },
+  "driverProfile": {
+    "title": "Tu Perfil de Conductor",
+    "subtitle": "Gestiona tu información y vehículo.",
+    "vehicleTitle": "Mi Vehículo",
+    "documentsTitle": "Documentación",
+    "documentsStatus": "Verificada y al día"
+  },
+  "earnings": {
+    "title": "Tus Ingresos",
+    "subtitle": "Resumen de ganancias y liquidaciones.",
+    "currentWeek": "Ganancias de esta semana (estimado)",
+    "nextPayout": "Próxima liquidación: Lunes 06:00 AM",
+    "payoutHistory": "Semanas Completadas",
+    "paidStatus": "Pagado",
+    "tripCount": "{{count}} viajes",
+    "noPayouts": "No hay liquidaciones anteriores."
+  },
+  "execution": {
+    "title": "En Viaje",
+    "mapAlt": "Mapa del viaje",
+    "recordDelay": "Registrar Demora",
+    "addStop": "Añadir Parada",
+    "updating": "Actualizando...",
+    "action": {
+      "startToPickup": "Iniciar Ruta a Retiro",
+      "arriveAtPickup": "Llegué al Punto de Retiro",
+      "startTrip": "Iniciar Viaje con Pasajero",
+      "endTrip": "Finalizar Viaje",
+      "completed": "Viaje Completado"
+    }
+  },
+  "loading": {
+    "trips": "Cargando viajes...",
+    "history": "Cargando historial...",
+    "profile": "Cargando perfil...",
+    "assignments": "Cargando asignaciones...",
+    "payouts": "Cargando liquidaciones...",
+    "plans": "Cargando planes...",
+    "proposals": "Buscando nuevas propuestas...",
+    "address": "Buscando dirección..."
+  },
+  "errors": {
+    "loadTrips": "Error al cargar viajes.",
+    "loadHistory": "Error al cargar el historial.",
+    "loadAssignments": "Error al cargar asignaciones.",
+    "loadPayouts": "Error al cargar liquidaciones.",
+    "loadPlans": "Error al cargar los planes.",
+    "loadProposals": "Error al buscar propuestas.",
+    "fareCalculation": "No se pudo calcular la tarifa.",
+    "plan": {
+      "addTrip": "Debes añadir al menos un viaje al plan."
+    },
+    "map": {
+        "selectPoints": "Por favor, selecciona origen y destino en el mapa.",
+        "geocode": "No se pudo encontrar la dirección.",
+        "route": "No se pudo calcular la ruta."
+    }
+  },
+  "weekdays": {
+    "1": "Lunes", "2": "Martes", "3": "Miércoles", "4": "Jueves", "5": "Viernes", "6": "Sábado", "0": "Domingo"
+  },
+  "map": {
+    "searchPlaceholder": "Buscar dirección...",
+    "setOrigin": "Fijar Origen",
+    "setDestination": "Fijar Destino",
+    "origin": "Origen",
+    "destination": "Destino",
+    "clickToSet": "Haz clic en el mapa para seleccionar"
+  },
+  "rating": {
+    "ratePrompt": "Califica la semana",
+    "thanks": "¡Gracias por calificar!",
+    "sending": "Enviando..."
+  }
+}
